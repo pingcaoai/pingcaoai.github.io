@@ -836,7 +836,8 @@ html{scroll-padding-top:var(--nav-anchor-offset,88px)}
 @media(max-width:540px){header.ios-glass-nav{width:max-content;max-width:calc(100% - 16px);border-radius:18px}header.ios-glass-nav>div{height:44px;min-height:44px;padding:5px 6px;overflow:hidden;justify-content:center}header.ios-glass-nav nav{min-width:0;flex:0 1 auto;display:flex;flex-wrap:nowrap;justify-content:flex-start;white-space:nowrap;gap:3px}header.ios-glass-nav nav a{flex:0 0 auto;padding:6px 1px;font-size:10.5px;letter-spacing:-.02em}header.ios-glass-nav #theme-toggle{flex:0 0 28px;width:28px;height:28px;margin-left:2px}}
 .misc-archive,.archive-dialog{--archive-ink:#182132;--archive-muted:#596577;--archive-line:#dce0e7;--archive-panel:#f1f2f5;--archive-accent:#414bc0;--archive-page-bg:#fafafa}
 .dark .misc-archive,.dark .archive-dialog{--archive-ink:#f2f3f8;--archive-muted:#a6aec1;--archive-line:#303346;--archive-panel:#141622;--archive-accent:#a7afff;--archive-page-bg:#070712}
-.misc-archive{max-width:1040px;margin:0 auto 88px;padding:96px 24px 0;color:var(--archive-ink);scroll-margin-top:20px}
+.misc-archive{--misc-section-bg:rgba(255,255,255,.92);max-width:1104px;margin:0 auto 88px;padding:96px 24px 0;color:var(--archive-ink);scroll-margin-top:20px}
+.dark .misc-archive{--misc-section-bg:rgba(16,18,31,.96)}
 .misc-page-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
 .misc-page-links a{color:var(--archive-muted);font-size:13px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
 .misc-page-links a:hover{color:var(--archive-accent)}
@@ -851,14 +852,22 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
 .archive-lede strong{font-weight:700;color:var(--archive-accent)}
 .archive-lede-closing{max-width:720px;margin:25px 0 0;padding:3px 0 3px 18px;border-left:2px solid var(--archive-accent);font-size:15px;line-height:1.75;font-style:italic;color:var(--archive-ink)}
 .archive-section-title{font-size:23px;font-weight:600;letter-spacing:-.025em;margin:0 0 10px;line-height:1.25}
-.misc-tools{scroll-margin-top:12px}
-.misc-disclosure+.misc-disclosure{margin-top:24px}
-.misc-disclosure[open]+.misc-disclosure{margin-top:36px}
+.misc-disclosure {
+  padding: 0 28px;
+  border: 1px solid var(--archive-line);
+  border-radius: 16px;
+  background: var(--misc-section-bg);
+  scroll-margin-top: 88px;
+}
+.misc-disclosure[open]{padding-bottom:28px}
+.misc-disclosure+.misc-disclosure{margin-top:32px}
+.misc-tool-list{display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px}
 .misc-tool {
   --tool-icon-size: 44px;
   --tool-icon-gap: 12px;
   --tool-accent: var(--archive-accent);
-  margin-top: 18px;
+  min-width: 0;
+  padding: 20px 0;
 }
 .misc-tool-literacy {
   --tool-accent: #735a9a;
@@ -891,9 +900,9 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   --tool-accent: #a8c9c7;
 }
 .misc-tool + .misc-tool {
-  padding-top: 18px;
   border-top: 1px solid var(--archive-line);
 }
+.misc-tool-list>.misc-tool:last-child{padding-bottom:0}
 .misc-tool h3{font-size:17px;font-weight:600;line-height:1.4}
 .misc-tool p {
   max-width: 65ch;
@@ -923,14 +932,6 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   background: var(--archive-panel);
 }
 .misc-tool-label{display:flex;align-items:center;gap:7px;min-width:0}
-.misc-tool-pgt-ao .misc-tool-icon {
-  color: #f7f8ff;
-  background: #4f58a0;
-  border-color: transparent;
-}
-.dark .misc-tool-pgt-ao .misc-tool-icon {
-  background: #515b96;
-}
 .misc-tool-heading .misc-tool-label{flex-wrap:wrap;gap:2px 10px}
 .misc-tool-status {
   display: inline-flex;
@@ -987,6 +988,12 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
 .misc-disclosure>summary :is(h1,h2) {
   font-size: clamp(23px, 2.4vw, 28px);
 }
+.misc-disclosure>summary {
+  min-height: 84px;
+  padding: 24px 0;
+  border-bottom: 0;
+}
+.misc-disclosure[open]>summary{padding-bottom:8px}
 .disclosure-icon {
   position: relative;
   flex: 0 0 24px;
@@ -1050,7 +1057,24 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
 @media(max-width:800px){.archive-dialog-main{grid-template-columns:1fr}.archive-dialog-art img{max-height:53dvh}.archive-dialog-copy{width:100%}.archive-dialog{max-height:calc(100dvh - 20px)}}
 @media(max-width:800px){.archive-grid,.archive-family[data-family=supporting_assets] .archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.archive-lede-details{grid-template-columns:1fr}.archive-lede-details p:nth-child(n+2){border-top:1px solid var(--archive-line)}.archive-finals{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){
+  #research-tools>.misc-tool-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #research-tools .misc-tool:nth-child(2){border-top:0}
+  #research-tools .misc-tool:nth-last-child(-n+2){padding-bottom:0}
+}
 @media(max-width:480px){.misc-archive{padding:124px 18px 0;margin-bottom:65px}.archive-lede{font-size:15px}:is(.misc-disclosure,.archive-evolution)>summary{padding:14px 0 18px;font-size:18px}.archive-grid,.archive-family[data-family=supporting_assets] .archive-grid{grid-template-columns:1fr}.archive-card{width:100%;max-width:300px;margin-inline:auto}.archive-family-head{display:block}.archive-family-head span{display:block;margin-top:8px}.archive-filter{padding:8px 11px}.archive-dialog-main{padding:15px;gap:20px}}
+@media(max-width:640px){
+  .misc-disclosure{padding-inline:18px;border-radius:14px}
+  .misc-disclosure[open]{padding-bottom:22px}
+  .misc-disclosure+.misc-disclosure{margin-top:24px}
+  .misc-disclosure>summary{min-height:76px;padding:20px 0}
+  .misc-disclosure[open]>summary{padding-bottom:4px}
+  .misc-disclosure>summary :is(h1,h2){font-size:22px}
+  .misc-tool{padding:18px 0}
+  .misc-tool-heading{display:grid;grid-template-columns:var(--tool-icon-size) minmax(0,1fr);align-items:start;gap:6px var(--tool-icon-gap)}
+  .misc-tool-heading>.misc-tool-link{grid-column:1 / -1}
+  .misc-tool-heading>.misc-tool-status{grid-column:2;justify-self:start}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.archive-thumb img,.archive-final-image img,:is(.misc-disclosure,.archive-evolution)>summary,.disclosure-icon::after{transition:none!important}}
 
 </style>
@@ -1100,6 +1124,7 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
     <h2 id="research-tools-title">Research tools</h2>
     <span class="disclosure-icon" aria-hidden="true"></span>
   </summary>
+  <div class="misc-tool-list">
   <article class="misc-tool misc-tool-literacy">
     <h3>
       <a class="misc-tool-link" href="https://huggingface.co/spaces/CellularGenomicMedicine/HealthLiteracyEvaluator" target="_blank" rel="noopener noreferrer" aria-label="Health Literacy Evaluator on Hugging Face">
@@ -1145,9 +1170,9 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
             <defs>
               <path id="pgt-ao-chromosome" d="M-3.3-11C-4.9-11-5.2-9.5-4.5-8.2L-1.7-2C-1.3-1.2-1.3-.5-1.7.3L-5 10C-5.5 11.5-4.5 12.8-3 12.8C-2 12.8-1.4 12.3-1 11.3L0 3.8 1 11.3C1.4 12.3 2 12.8 3 12.8C4.5 12.8 5.5 11.5 5 10L1.7.3C1.3-.5 1.3-1.2 1.7-2L4.5-8.2C5.2-9.5 4.9-11 3.3-11C2.3-11 1.8-10.5 1.4-9.6L0-4.8-1.4-9.6C-1.8-10.5-2.3-11-3.3-11Z"/>
             </defs>
-            <use href="#pgt-ao-chromosome" transform="translate(7 17) scale(.74 1)" fill="#c8cfee"/>
+            <use href="#pgt-ao-chromosome" transform="translate(7 17) scale(.74 1)"/>
             <use href="#pgt-ao-chromosome" transform="translate(18 17) scale(.74 1)"/>
-            <use href="#pgt-ao-chromosome" transform="translate(29 17) scale(.74 1)" fill="#c8cfee"/>
+            <use href="#pgt-ao-chromosome" transform="translate(29 17) scale(.74 1)"/>
           </svg>
         </span>
         <span class="misc-tool-label">
@@ -1179,12 +1204,14 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
     </h3>
     <p>The prototype shows probabilities of clinical pregnancy outcomes from chromosome segment gains and losses.</p>
   </article>
+  </div>
 </details>
 <details class="misc-disclosure misc-tools" id="everyday-tools" open>
   <summary>
     <h2 id="everyday-tools-title">Everyday tools</h2>
     <span class="disclosure-icon" aria-hidden="true"></span>
   </summary>
+  <div class="misc-tool-list">
   <article class="misc-tool misc-tool-wearfolio">
     <h3 class="misc-tool-heading">
       <a class="misc-tool-link" href="https://github.com/pingcaoai/wearfolio" target="_blank" rel="noopener noreferrer" aria-label="Wearfolio on GitHub">
@@ -1203,6 +1230,7 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
     </h3>
     <p>A personal wardrobe and outfit planner, with AI-assisted try-on and suggestions for everyday dressing.</p>
   </article>
+  </div>
 </details>
 <!-- BEGIN THESIS IMAGE ARCHIVE: static HTML, inline data and progressive enhancement -->
 <details class="misc-disclosure">
