@@ -871,7 +871,8 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   font-size: 14px;
   line-height: 1.7;
 }
-.misc-tool-link {
+.misc-tool-link,
+.misc-tool-heading {
   display: inline-flex;
   align-items: center;
   gap: var(--tool-icon-gap);
@@ -891,6 +892,10 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   background: var(--archive-panel);
 }
 .misc-tool-label{display:flex;align-items:center;gap:7px;min-width:0}
+.misc-tool-heading .misc-tool-label{flex-wrap:wrap;gap:2px 10px}
+.misc-tool-status{color:var(--archive-muted);font-size:13px;font-weight:500;white-space:nowrap}
+.pgt-logo{color:#1b60a4;--dup-color:#056989;--del-color:#993c67}
+.dark .pgt-logo{color:var(--archive-ink);--dup-color:#9bdcff;--del-color:#ffb7d9}
 .misc-tool-label svg{flex:none;color:var(--archive-accent)}
 .misc-tool-link:is(:hover,:focus-visible) .misc-tool-icon{border-color:var(--archive-accent)}
 .misc-tool-link:is(:hover,:focus-visible) .misc-tool-label {
@@ -1049,6 +1054,26 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
       </a>
     </h3>
     <p>Review haplarithmisis results for pre-analysed embryos, annotate individual findings, and save your assessments.</p>
+  </article>
+  <article class="misc-tool">
+    <h3 class="misc-tool-heading">
+      <span class="misc-tool-icon" aria-hidden="true">
+        <svg class="pgt-logo" width="24" height="24" viewBox="0 0 24 24">
+          <rect x="3.5" y="1.5" width="6" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="3.5" y="9" width="6" height="3.5" rx="1.2" fill="currentColor" opacity="0.1"/>
+          <line x1="3.5" y1="10.75" x2="9.5" y2="10.75" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/>
+          <rect x="14.5" y="1.5" width="6" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="14.5" y="5" width="6" height="4.5" rx="1.2" fill="var(--dup-color)" opacity="0.3"/>
+          <rect x="14.5" y="15" width="6" height="4" rx="1.2" fill="var(--del-color)" opacity="0.3"/>
+          <line x1="14.5" y1="11.25" x2="20.5" y2="11.25" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="misc-tool-label">
+        <span>PGT Segmental Outcome Predictor</span>
+        <span class="misc-tool-status">Coming soon</span>
+      </span>
+    </h3>
+    <p>Map chromosome segment gains and losses found during preimplantation genetic testing (PGT) to see which genes they overlap and find related studies. The prototype also shows simulated probabilities of implantation, clinical pregnancy, and live birth.</p>
   </article>
 </details>
 <!-- BEGIN THESIS IMAGE ARCHIVE: static HTML, inline data and progressive enhancement -->
