@@ -857,7 +857,26 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
 .misc-tool {
   --tool-icon-size: 44px;
   --tool-icon-gap: 12px;
+  --tool-accent: var(--archive-accent);
   margin-top: 18px;
+}
+.misc-tool-literacy {
+  --tool-accent: #735a9a;
+}
+.misc-tool-annotation {
+  --tool-accent: #515bab;
+}
+.misc-tool-pgt {
+  --tool-accent: #486b99;
+}
+.dark .misc-tool-literacy {
+  --tool-accent: #c3b0df;
+}
+.dark .misc-tool-annotation {
+  --tool-accent: #afb7ed;
+}
+.dark .misc-tool-pgt {
+  --tool-accent: #a8bfe0;
 }
 .misc-tool + .misc-tool {
   padding-top: 18px;
@@ -888,14 +907,14 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   height: var(--tool-icon-size);
   border: 1px solid var(--archive-line);
   border-radius: 12px;
-  color: var(--archive-accent);
+  color: var(--tool-accent);
   background: var(--archive-panel);
 }
 .misc-tool-label{display:flex;align-items:center;gap:7px;min-width:0}
 .misc-tool-heading .misc-tool-label{flex-wrap:wrap;gap:2px 10px}
 .misc-tool-status{color:var(--archive-muted);font-size:13px;font-weight:500;white-space:nowrap}
-.pgt-logo{color:#1b60a4;--dup-color:#056989;--del-color:#993c67}
-.dark .pgt-logo{color:var(--archive-ink);--dup-color:#9bdcff;--del-color:#ffb7d9}
+.pgt-logo{color:var(--tool-accent);--dup-color:#056989;--del-color:#993c67}
+.dark .pgt-logo{--dup-color:#9bdcff;--del-color:#ffb7d9}
 .misc-tool-label svg{flex:none;color:var(--archive-accent)}
 .misc-tool-link:is(:hover,:focus-visible) .misc-tool-icon{border-color:var(--archive-accent)}
 .misc-tool-link:is(:hover,:focus-visible) .misc-tool-label {
@@ -1021,13 +1040,14 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
       </span>
     </h2>
   </summary>
-  <article class="misc-tool">
+  <article class="misc-tool misc-tool-literacy">
     <h3>
       <a class="misc-tool-link" href="https://huggingface.co/spaces/CellularGenomicMedicine/HealthLiteracyEvaluator" target="_blank" rel="noopener noreferrer" aria-label="Health Literacy Evaluator on Hugging Face">
         <span class="misc-tool-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 3.75h7.25l4 4v11.5A1.75 1.75 0 0 1 16.5 21h-9A1.75 1.75 0 0 1 5.75 19.25V5A1.25 1.25 0 0 1 7 3.75Z"/>
-            <path d="M14.25 3.75v4h4M9 10.75h6M9 14h6m-6 3.25h3.5"/>
+            <path d="M12 8.5 8.8 5.4a2.1 2.1 0 0 1 3-3L12 2.6l.2-.2a2.1 2.1 0 0 1 3 3Z" fill="currentColor" fill-opacity=".12"/>
+            <path d="M12 21c-3-2-6.4-2.7-10-2V8.5c3.6-.7 7 .3 10 2.5 3-2.2 6.4-3.2 10-2.5V19c-3.6-.7-7 0-10 2Z"/>
+            <path d="M12 11v10"/>
           </svg>
         </span>
         <span class="misc-tool-label">
@@ -1038,13 +1058,15 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
     </h3>
     <p>Simplify patient education materials on reproductive genetics with AI, then compare readability scores for the original and revised text.</p>
   </article>
-  <article class="misc-tool">
+  <article class="misc-tool misc-tool-annotation">
     <h3>
       <a class="misc-tool-link" href="https://huggingface.co/spaces/CellularGenomicMedicine/EmbryoDetect" target="_blank" rel="noopener noreferrer" aria-label="EmbryoDetect Annotation on Hugging Face">
         <span class="misc-tool-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.75" y="4.25" width="16.5" height="15.5" rx="2.25"/>
-            <path d="M6.75 10h3.5V8h3.5v2h3.5m-10.5 4h3.5v2h3.5v-2h3.5"/>
+            <path d="M2.5 3.5v17h7"/>
+            <path d="M6 8h4V5.5h5V8h5M6 13h3v3h3"/>
+            <path d="m13.5 17 6.4-6.4a1.6 1.6 0 0 1 2.3 2.3l-6.4 6.4-3.3.7Z" fill="currentColor" fill-opacity=".12"/>
+            <path d="m18.8 11.7 2.3 2.3"/>
           </svg>
         </span>
         <span class="misc-tool-label">
@@ -1055,7 +1077,7 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
     </h3>
     <p>Review haplarithmisis results for pre-analysed embryos, annotate individual findings, and save your assessments.</p>
   </article>
-  <article class="misc-tool">
+  <article class="misc-tool misc-tool-pgt">
     <h3 class="misc-tool-heading">
       <span class="misc-tool-icon" aria-hidden="true">
         <svg class="pgt-logo" width="24" height="24" viewBox="0 0 24 24">
