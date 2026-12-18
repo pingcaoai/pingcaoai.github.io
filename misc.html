@@ -889,8 +889,10 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   --tool-accent: #735a9a;
 }
 .misc-tool-annotation {
+  --tool-icon-size: 48px;
   --tool-accent: #202936;
-  --annotator-blue: #3159c7;
+  --annotation-muted: #647084;
+  --annotation-blue: #3159c7;
 }
 .misc-tool-pgt-ao {
   --tool-accent: #626591;
@@ -910,7 +912,8 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
 }
 .dark .misc-tool-annotation {
   --tool-accent: #eef2f8;
-  --annotator-blue: #91adff;
+  --annotation-muted: #a6b2c5;
+  --annotation-blue: #91adff;
 }
 .dark .misc-tool-pgt-ao {
   --tool-accent: #babde5;
@@ -967,9 +970,19 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   white-space: nowrap;
 }
 .misc-tool-label svg{flex:none;color:var(--archive-accent)}
-.misc-tool-annotation .misc-tool-icon{border-radius:8px}
-.misc-tool-label .annotator-wordmark{flex:0 1 auto;min-width:0;height:auto}
-.misc-tool-link:is(:hover,:focus-visible) .annotator-wordmark{box-shadow:inset 0 -1px var(--archive-accent)}
+.misc-tool-annotation .misc-tool-link {
+  display: inline-grid;
+  grid-template-columns: var(--tool-icon-size) minmax(0, 1fr);
+  row-gap: 2px;
+}
+.misc-tool-annotation .misc-tool-icon{grid-row:1 / 3;border-radius:8px}
+#annotation-tagline {
+  color: var(--annotation-muted);
+  font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-wrap: balance;
+}
+.misc-tool-label .annotation-wordmark{flex:0 1 auto;min-width:0;height:auto}
+.misc-tool-link:is(:hover,:focus-visible) .annotation-wordmark{box-shadow:inset 0 -1px var(--archive-accent)}
 .misc-tool-link:is(:hover,:focus-visible) .misc-tool-icon{border-color:var(--archive-accent)}
 .misc-tool-link:is(:hover,:focus-visible) .misc-tool-label {
   color: var(--archive-accent);
@@ -1172,15 +1185,15 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
   </article>
   <article class="misc-tool misc-tool-annotation">
     <h3>
-      <a class="misc-tool-link" href="https://huggingface.co/spaces/CellularGenomicMedicine/EmbryoDetect" target="_blank" rel="noopener noreferrer" aria-label="PGT Annotator on Hugging Face">
+      <a class="misc-tool-link" href="https://huggingface.co/spaces/CellularGenomicMedicine/EmbryoDetect" target="_blank" rel="noopener noreferrer" aria-label="PGT-AO annotation tool on Hugging Face" aria-describedby="annotation-tagline">
         <span class="misc-tool-icon" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 100 100" fill="currentColor">
+          <svg width="32" height="32" viewBox="0 0 100 100" fill="currentColor">
             <path d="M13.25 16C19.187 16 24 20.813 24 26.75V40.5H2.5V26.75C2.5 20.813 7.313 16 13.25 16ZM24 65.5V73.25C24 79.187 19.187 84 13.25 84C7.313 84 2.5 79.187 2.5 73.25V65.5H24Z"/>
             <path d="M47 55.5V85C47 89.971 42.971 94 38 94C33.029 94 29 89.971 29 85V55.5H47ZM38 6C42.971 6 47 10.029 47 15V30.5H29V15C29 10.029 33.029 6 38 6Z"/>
             <path d="M60 9C64.418 9 68 12.582 68 17V40.5H52V17C52 12.582 55.582 9 60 9ZM68 65.5V83C68 87.418 64.418 91 60 91C55.582 91 52 87.418 52 83V65.5H68Z"/>
             <path d="M79.5 16C83.09 16 86 18.91 86 22.5V40.5H73V22.5C73 18.91 75.91 16 79.5 16ZM86 65.5V77.5C86 81.09 83.09 84 79.5 84C75.91 84 73 81.09 73 77.5V65.5H86Z"/>
             <path d="M95 24C97.209 24 99 25.791 99 28V40.5H91V28C91 25.791 92.791 24 95 24ZM99 65.5V72C99 74.209 97.209 76 95 76C92.791 76 91 74.209 91 72V65.5H99Z"/>
-            <g fill="var(--annotator-blue)">
+            <g fill="var(--annotation-blue)">
               <rect x="2.5" y="45.5" width="21.5" height="15"/>
               <rect x="29" y="35.5" width="18" height="15"/>
               <rect x="52" y="45.5" width="16" height="15"/>
@@ -1190,27 +1203,22 @@ header nav a[aria-current="page"]{color:rgb(var(--color-accent));font-weight:600
           </svg>
         </span>
         <span class="misc-tool-label">
-          <svg class="annotator-wordmark" width="134" height="24" viewBox="0 1 134 24" aria-hidden="true">
-            <title>PGT Annotator</title>
-            <g fill="var(--tool-accent)" transform="translate(0 20.25) scale(0.00976562 -0.00976562)">
-              <path d="M127 0V1490H710Q879 1490 999.5 1427.0Q1120 1364 1183.5 1252.0Q1247 1140 1247 992Q1247 843 1182.5 731.5Q1118 620 996.5 557.5Q875 495 704 495H318V745H667Q756 745 816 776.0Q876 807 906.5 862.5Q937 918 937 992Q937 1066 906.5 1120.5Q876 1175 816 1205.5Q756 1236 666 1236H433V0Z"/>
-              <path transform="translate(1275.9047 0)" d="M787 -21Q578 -21 419.5 72.5Q261 166 172.5 338.0Q84 510 84 743Q84 984 175.5 1156.0Q267 1328 425 1419.5Q583 1511 781 1511Q908 1511 1017.5 1474.5Q1127 1438 1213 1370.0Q1299 1302 1353.5 1209.0Q1408 1116 1423 1003H1112Q1097 1058 1068.5 1102.0Q1040 1146 998.5 1177.0Q957 1208 904 1224.0Q851 1240 788 1240Q669 1240 580 1181.5Q491 1123 442 1012.5Q393 902 393 745Q393 589 442 478.5Q491 368 580 309.0Q669 250 791 250Q898 250 976 289.5Q1054 329 1096 400.5Q1138 472 1138 569L1205 561H814V793H1436V606Q1436 414 1352.5 273.0Q1269 132 1122.5 55.5Q976 -21 787 -21Z"/>
-              <path transform="translate(2762.7534 0)" d="M65 1233V1490H1280V1233H826V0H520V1233Z"/>
+          <svg class="annotation-wordmark" width="93.144" height="31.2" viewBox="0 0 77.62 26" aria-hidden="true" focusable="false">
+            <title>PGT-AO</title>
+            <g fill="var(--tool-accent)">
+              <path d="M127 0V1490H710Q879 1490 999.5 1427.0Q1120 1364 1183.5 1252.0Q1247 1140 1247 992Q1247 843 1182.5 731.5Q1118 620 996.5 557.5Q875 495 704 495H318V745H667Q756 745 816.0 776.0Q876 807 906.5 862.5Q937 918 937 992Q937 1066 906.5 1120.5Q876 1175 816.0 1205.5Q756 1236 666 1236H433V0Z" transform="translate(0.0000 20.25) scale(0.00976562 -0.00976562)"/>
+              <path d="M787 -21Q578 -21 419.5 72.5Q261 166 172.5 338.0Q84 510 84 743Q84 984 175.5 1156.0Q267 1328 425.0 1419.5Q583 1511 781 1511Q908 1511 1017.5 1474.5Q1127 1438 1213.0 1370.0Q1299 1302 1353.5 1209.0Q1408 1116 1423 1003H1112Q1097 1058 1068.5 1102.0Q1040 1146 998.5 1177.0Q957 1208 904.0 1224.0Q851 1240 788 1240Q669 1240 580.0 1181.5Q491 1123 442.0 1012.5Q393 902 393 745Q393 589 442.0 478.5Q491 368 580.0 309.0Q669 250 791 250Q898 250 976.0 289.5Q1054 329 1096.0 400.5Q1138 472 1138 569L1205 561H814V793H1436V606Q1436 414 1352.5 273.0Q1269 132 1122.5 55.5Q976 -21 787 -21Z" transform="translate(12.4600 20.25) scale(0.00976562 -0.00976562)"/>
+              <path d="M65 1233V1490H1280V1233H826V0H520V1233Z" transform="translate(26.9800 20.25) scale(0.00976562 -0.00976562)"/>
             </g>
-            <g fill="var(--annotator-blue)" transform="translate(0 20.25) scale(0.00976562 -0.00976562)">
-              <path transform="translate(4067.3301 0)" d="M-54 0 718 1490H1055L1338 0H1056L922 777Q905 894 886 1043.5Q867 1193 846 1386H908Q827 1197 760.5 1047.5Q694 898 635 777L246 0ZM314 365 350 581H1127L1092 365Z"/>
-              <path id="annotator-n" transform="translate(5492.7388 0)" d="M400 627 296 0H38L220 1097H467L425 824L393 832Q464 974 564 1044.0Q664 1114 796 1114Q913 1114 994 1063.0Q1075 1012 1109 916.0Q1143 820 1120 685L1007 0H749L859 662Q878 777 831 835.0Q784 893 688 893Q617 893 556.5 861.5Q496 830 455 771.0Q414 712 400 627Z"/>
-              <use href="#annotator-n" x="1185.7926"/>
-              <path id="annotator-o" transform="translate(7864.324 0)" d="M530 -23Q386 -23 283.5 34.0Q181 91 126.5 194.0Q72 297 72 435Q72 569 114.5 691.0Q157 813 237.5 908.5Q318 1004 432.5 1059.5Q547 1115 689 1115Q833 1115 935.5 1058.0Q1038 1001 1093 897.5Q1148 794 1148 655Q1148 522 1105.5 400.0Q1063 278 982.5 182.5Q902 87 787.5 32.0Q673 -23 530 -23ZM540 188Q628 188 693.5 231.5Q759 275 802.5 345.5Q846 416 868 498.5Q890 581 890 659Q890 733 866 787.5Q842 842 795.5 873.0Q749 904 679 904Q592 904 526.5 860.5Q461 817 417 746.5Q373 676 351.5 593.5Q330 511 330 432Q330 322 382.5 255.0Q435 188 540 188Z"/>
-              <path id="annotator-t" transform="translate(9043.9726 0)" d="M751 1097 717 894H77L110 1097ZM323 1371H581L405 311Q396 251 417 225.0Q438 199 497 199Q517 199 547.5 202.0Q578 205 598 208L591 6Q554 -2 509.5 -6.0Q465 -10 422 -10Q261 -10 190.5 65.0Q120 140 143 284Z"/>
-              <path transform="translate(9725.957 0)" d="M446 -21Q312 -21 219.5 47.5Q127 116 89 243.5Q51 371 80 548Q110 727 191 853.5Q272 980 387 1047.0Q502 1114 633 1114Q722 1114 780 1085.5Q838 1057 871.5 1014.0Q905 971 922 925H931L959 1097H1215L1033 0H781L808 171H797Q764 123 715 79.0Q666 35 599.5 7.0Q533 -21 446 -21ZM549 192Q633 192 700 237.0Q767 282 812 362.0Q857 442 875 549Q893 656 874 735.0Q855 814 802.5 857.5Q750 901 666 901Q581 901 514.5 856.5Q448 812 404 733.0Q360 654 342 549Q325 443 343 362.5Q361 282 413 237.0Q465 192 549 192Z"/>
-              <use href="#annotator-t" x="1894.401"/>
-              <use href="#annotator-o" x="3756.0339"/>
-              <path transform="translate(12800.0066 0)" d="M39 0 220 1097H469L439 914H448Q494 1009 573 1060.0Q652 1111 750 1111Q773 1111 797.5 1109.0Q822 1107 840 1105L801 871Q785 875 750.5 878.5Q716 882 682 882Q614 882 554.5 852.5Q495 823 455 768.0Q415 713 402 638L296 0Z"/>
+            <g fill="var(--annotation-blue)">
+              <path d="M802 719V505H133V719Z" transform="translate(39.7200 20.25) scale(0.00976562 -0.00976562)"/>
+              <path d="M37 0 562 1490H899L1429 0H1137L874 777Q835 898 792.5 1045.5Q750 1193 697 1386H759Q708 1192 666.5 1044.0Q625 896 587 777L327 0ZM345 365V581H1122V365Z" transform="translate(48.4600 20.25) scale(0.00976562 -0.00976562)"/>
+              <path d="M780 -21Q584 -21 428.0 71.0Q272 163 182.5 335.0Q93 507 93 744Q93 983 182.5 1154.5Q272 1326 428.0 1418.5Q584 1511 780 1511Q977 1511 1132.0 1418.5Q1287 1326 1377.0 1154.5Q1467 983 1467 744Q1467 506 1377.0 334.5Q1287 163 1132.0 71.0Q977 -21 780 -21ZM780 217Q902 217 996.5 278.0Q1091 339 1145.0 456.5Q1199 574 1199 744Q1199 915 1145.0 1033.0Q1091 1151 996.5 1212.0Q902 1273 780 1273Q659 1273 564.0 1212.0Q469 1151 414.5 1033.0Q360 915 360 744Q360 574 414.5 456.5Q469 339 564.0 278.0Q659 217 780 217Z" transform="translate(62.3800 20.25) scale(0.00976562 -0.00976562)"/>
             </g>
           </svg>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
         </span>
+        <span id="annotation-tagline">Living lab haplarithmisis-based PGT</span>
       </a>
     </h3>
     <p>Review haplarithmisis results for pre-analysed embryos, annotate individual findings, and save your assessments.</p>
